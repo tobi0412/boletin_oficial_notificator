@@ -1,13 +1,13 @@
-# Avisos judiciales del Boletín Oficial bonaerense
+# Judicial notices from the Buenos Aires Province Official Gazette
 
-Consulta la última edición del Boletín Oficial de la Provincia de Buenos Aires y envía por correo las renuncias y designaciones que detecta en los decretos del Poder Judicial. El destinatario también recibe un aviso cuando la edición sigue siendo la misma o cuando la nueva edición no contiene coincidencias.
+This script checks the latest edition of the provincial *Boletín Oficial* and emails a digest of judicial appointments and resignations found in its decrees. If the edition is unchanged, subscribers receive a status email. If a new edition has no matching decrees, the digest says so.
 
 ```mermaid
 flowchart TD
-    Web["Última sección oficial"] --> ID{"¿Cambió el ID guardado?"}
-    ID -->|Sí| PDF["Descargar PDF y extraer decretos"]
-    ID -->|No| Aviso["Correo de edición sin cambios"]
-    PDF --> Resumen["Correo con el resultado"]
+    Gazette["Latest official section"] --> Check{"Has the section ID changed?"}
+    Check -->|Yes| PDF["Download the PDF and extract decrees"]
+    Check -->|No| Status["Email an unchanged-edition notice"]
+    PDF --> Digest["Email the findings"]
 ```
 
-La consulta, la extracción con pdfplumber y el envío por SMTP están en [script.py](script.py). El archivo [last_processed_id.txt](last_processed_id.txt) conserva el identificador entre ejecuciones.
+[script.py](script.py) looks up the edition, extracts text with pdfplumber, and sends email over SMTP. [last_processed_id.txt](last_processed_id.txt) stores the section ID between runs.
